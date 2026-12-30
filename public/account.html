@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Регистрация, вход и история заказов GladSkin.">
+  <title>Личный кабинет — GladSkin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="GladSkin — главная"><img src="images/logo.svg" alt="Логотип GladSkin" width="48" height="48"><span>Glad<strong>Skin</strong></span></a>
+    <nav class="main-nav" aria-label="Основная навигация"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="product.html">Товар</a><a href="cart.html">Корзина</a><a href="contacts.html">Контакты</a><a aria-current="page" href="account.html" data-account-link>Личный кабинет</a></nav>
+  </header>
+  <main id="main-content" class="page-main" data-account-page>
+    <section class="page-intro"><p class="eyebrow">Ваш профиль</p><h1>Личный кабинет</h1><p>Зарегистрируйтесь или войдите, чтобы сохранять заказы в базе данных магазина.</p></section>
+    <p class="form-status" id="account-status" role="status" aria-live="polite"></p>
+    <section class="account-panel" id="account-guest">
+      <div class="account-column">
+        <h2>Вход</h2>
+        <form id="login-form" novalidate>
+          <div class="field"><label for="login-email">Электронная почта</label><input id="login-email" name="email" type="email" autocomplete="email" required><small class="field-error" id="login-email-error"></small></div>
+          <div class="field"><label for="login-password">Пароль</label><input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="8"><small class="field-error" id="login-password-error"></small></div>
+          <button class="button button-full" type="submit">Войти</button>
+          <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="account-column">
+        <h2>Регистрация</h2>
+        <form id="register-form" novalidate>
+          <div class="field"><label for="register-name">Имя</label><input id="register-name" name="full_name" type="text" autocomplete="name" minlength="2" maxlength="60" required><small class="field-error" id="register-name-error"></small></div>
+          <div class="field"><label for="register-email">Электронная почта</label><input id="register-email" name="email" type="email" autocomplete="email" required><small class="field-error" id="register-email-error"></small></div>
+          <div class="field"><label for="register-password">Пароль</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required aria-describedby="register-password-help"><small class="field-error" id="register-password-error"></small><small class="input-hint" id="register-password-help">Не менее 8 символов, обязательно буква и цифра.</small></div>
+          <button class="button button-full" type="submit">Создать аккаунт</button>
+          <p class="form-status" id="register-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+    <section class="account-signed" id="account-signed" hidden>
+      <div class="account-welcome"><div><p class="eyebrow">Вы вошли</p><h2 id="account-user-name">Добро пожаловать</h2><p id="account-user-email"></p></div><button class="button button-light" id="logout-button" type="button">Выйти</button></div>
+      <h2>История заказов</h2>
+      <div id="order-history" class="order-history"><p>Загружаем историю заказов…</p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>© 2026 GladSkin</p><p>Забота, которую видно и чувствуется.</p><a href="catalog.html">Перейти в каталог</a></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

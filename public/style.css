@@ -645,3 +645,60 @@ input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="
   }
 }
 
+
+/* Серверная версия: формы личного кабинета, динамический каталог и история заказов. */
+.catalog-filter-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: end; }
+.catalog-filter-form .field { min-width: 0; }
+.catalog-filter-form input, .catalog-filter-form select { width: 100%; min-width: 0; }
+.filter-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.catalog-status { margin: 14px 0 18px; }
+.empty-state { padding: 28px; margin: 18px 0; border: 1px solid var(--line); background: #fffaf8; border-radius: 12px; }
+.empty-state h2 { margin-top: 0; }
+.product-skin { color: var(--muted, #776d67); font-size: .82rem; line-height: 1.4; }
+.card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+.product-info { display: flex; flex-direction: column; }
+.product-info .price { margin-top: 8px; }
+.button-added { background: var(--rose, #d98d9e) !important; border-color: var(--rose, #d98d9e) !important; color: #fff !important; }
+.account-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 56px); padding: clamp(20px, 4vw, 38px); border: 1px solid var(--line); border-radius: 14px; background: #fffdfc; }
+.account-column h2 { margin-top: 0; }
+.account-column .field { margin: 16px 0; }
+.account-column input { width: 100%; }
+.account-signed { padding: clamp(20px, 4vw, 36px); border: 1px solid var(--line); border-radius: 14px; background: #fffdfc; }
+.account-welcome { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.account-welcome h2 { margin: 4px 0; }
+.input-hint { color: var(--muted, #776d67); font-size: .8rem; line-height: 1.4; }
+.order-history { display: grid; gap: 12px; }
+.history-card { border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: #fff; }
+.history-card > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.history-card > div span { color: var(--muted, #776d67); font-size: .85rem; }
+.history-card p { margin-bottom: 8px; }
+.external-source { margin-top: 54px; padding: clamp(18px, 4vw, 30px); border: 1px solid var(--line); border-radius: 14px; background: #fffdfc; }
+.external-source .section-heading { margin-top: 0; }
+.external-search-form { display: flex; align-items: end; gap: 14px; margin-top: 18px; }
+.external-search-form .field { flex: 1; }
+.external-search-form input { width: 100%; }
+.external-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.external-product-card { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-width: 0; }
+.external-product-card img { width: 100%; height: 150px; object-fit: contain; background: #fffaf8; border-radius: 8px; }
+.external-product-card h3 { margin: 10px 0; font-size: 1rem; }
+.external-product-card p { font-size: .86rem; }
+.external-product-card a { color: var(--rose-dark); }
+.form-status[data-state="loading"] { color: #776d67; }
+.form-status[data-state="success"] { color: #52745c; }
+.form-status[data-state="error"] { color: #a12e43; }
+button:disabled { opacity: .65; cursor: wait; }
+
+@media (max-width: 800px) {
+  .catalog-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .account-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .catalog-filter-form { grid-template-columns: 1fr; }
+  .filter-actions, .filter-actions .button { width: 100%; }
+  .external-search-form { flex-direction: column; align-items: stretch; }
+  .external-search-form .button { width: 100%; }
+  .external-results { grid-template-columns: 1fr; }
+  .account-welcome { align-items: flex-start; flex-direction: column; }
+  .card-actions { align-items: stretch; flex-direction: column; }
+  .card-actions .button { width: 100%; }
+}
